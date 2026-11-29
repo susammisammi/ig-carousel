@@ -1,0 +1,51 @@
+name: IG 自動發文
+
+on:
+  schedule:
+    # GitHub 用 UTC：10:07 UTC = 台北 18:07。提早開始，程式會等到 18:30 才發
+    - cron: "7 10 * * 2,4,6"
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "指定貼文編號（例如 03），空白 = 發今天排的那篇"
+        required: false
+        default: ""
+      dry_run:
+        description: "只測試、不發佈"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 發文
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          ARGS="run"
+          if [ -n "${{ inputs.post }}" ]; then ARGS="$ARGS --post ${{ inputs.post }}"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 publish.py $ARGS
+
+      - name: 更新發文狀態
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule.json README.md
+          git diff --cached --quiet || (git commit -m "更新發文狀態" && git push)
