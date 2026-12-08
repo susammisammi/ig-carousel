@@ -4,6 +4,8 @@ on:
   schedule:
     # GitHub 用 UTC：10:07 UTC = 台北 18:07。提早開始，程式會等到 18:30 才發
     - cron: "7 10 * * 2,4,6"
+    # 週日：11:37 UTC = 台北 19:37，程式會等到 20:00 才發
+    - cron: "37 11 * * 0"
   workflow_dispatch:
     inputs:
       post:

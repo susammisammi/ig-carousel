@@ -32,7 +32,12 @@ README = ROOT / "README.md"
 DOCS = Path.home() / "Documents/ClaudeWork/IG對標分析"  # 只有 stage 會用到
 
 TPE = ZoneInfo("Asia/Taipei")
-POST_TIME = (18, 30)  # 台北時間幾點發
+POST_TIME = (18, 30)  # 台北時間幾點發（週二、四、六）
+SUNDAY_TIME = (20, 0)  # 週日晚上八點
+
+
+def post_time(d):
+    return SUNDAY_TIME if d.weekday() == 6 else POST_TIME
 IG_USER_ID = "17841402992438500"  # @sammisuofficial
 GRAPH = "https://graph.facebook.com/v23.0"
 RAW = "https://raw.githubusercontent.com/susammisammi/ig-carousel/main"
@@ -82,7 +87,7 @@ def write_readme(items=None):
     items = sorted(items if items is not None else load(), key=lambda x: x["date"])
     label = {"pending": "⏳ 等待發文", "posted": "✅ 已發佈", "failed": "❌ 失敗"}
     out = ["# Sammi IG 自動發文", "",
-           f"每週二、四、六 台北時間 {POST_TIME[0]}:{POST_TIME[1]:02d} 自動發到 @sammisuofficial。",
+           f"每週二、四、六 台北時間 {POST_TIME[0]}:{POST_TIME[1]:02d}、週日 {SUNDAY_TIME[0]}:{SUNDAY_TIME[1]:02d} 自動發到 @sammisuofficial。",
            "發文紀錄在上方「Actions」分頁；這一頁會在每次發文後自動更新。", "",
            "| 日期 | 貼文 | 狀態 |", "|---|---|---|"]
     for x in items:
@@ -153,8 +158,9 @@ def run(dry_run=False, only=None):
         return
     item = todo[0]
     post = item["post"]
-    if not dry_run and not only:  # GitHub 排程會提早叫醒，等到 18:30 再發
-        target = now().replace(hour=POST_TIME[0], minute=POST_TIME[1], second=0, microsecond=0)
+    if not dry_run and not only:  # GitHub 排程會提早叫醒，等到發文時間再發
+        h, m = post_time(now())
+        target = now().replace(hour=h, minute=m, second=0, microsecond=0)
         wait = (target - now()).total_seconds()
         if wait > 0:
             log(f"等到 {target:%H:%M} 再發（{int(wait // 60)} 分鐘）")

@@ -25,11 +25,11 @@ jobs:
           done
           gh label create weekly-reminder -R "$REPO" --color F2B8C6 --description "每週日貼文提醒" 2>/dev/null || true
           TUE=$(TZ=Asia/Taipei date -d "+2 day" +%m/%d)
-          SAT=$(TZ=Asia/Taipei date -d "+6 day" +%m/%d)
+          SUN=$(TZ=Asia/Taipei date -d "+14 day" +%m/%d)
           gh issue create -R "$REPO" --label weekly-reminder --assignee susammisammi \
-            --title "📅 $TODAY 該準備下週貼文了（$TUE～$SAT）" \
+            --title "📅 $TODAY 該準備下週貼文了（$TUE～$SUN）" \
             --body "@susammisammi 晚安～記得打開 Claude，跟它說「準備下週貼文」。
 
-          - 下週要發：週二、週四、週六 18:30
+          - 要準備四篇：下週二（事業）、週四（親情）、週六（婚姻／感情）18:30，加上下下週日（職場、友情）20:00
           - 確認過的才會發，沒確認的那週不會發任何貼文
           - 家裡的 Mac 要開著"
