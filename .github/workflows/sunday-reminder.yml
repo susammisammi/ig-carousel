@@ -1,0 +1,35 @@
+name: 週日提醒：準備下週貼文
+
+on:
+  schedule:
+    - cron: "0 14 * * 0"   # 每週日 14:00 UTC＝台北 22:00
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 開一則提醒（GitHub 會寄 Email 給 Sammi）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          TODAY=$(TZ=Asia/Taipei date +%F)
+          if [[ "$TODAY" > "2027-03-28" ]]; then echo "提醒期間已結束（到 2027-03-28）"; exit 0; fi
+          # 關掉上週還開著的提醒
+          for n in $(gh issue list -R "$REPO" --label weekly-reminder --state open --json number -q '.[].number'); do
+            gh issue close "$n" -R "$REPO"
+          done
+          gh label create weekly-reminder -R "$REPO" --color F2B8C6 --description "每週日貼文提醒" 2>/dev/null || true
+          TUE=$(TZ=Asia/Taipei date -d "+2 day" +%m/%d)
+          SAT=$(TZ=Asia/Taipei date -d "+6 day" +%m/%d)
+          gh issue create -R "$REPO" --label weekly-reminder --assignee susammisammi \
+            --title "📅 $TODAY 該準備下週貼文了（$TUE～$SAT）" \
+            --body "@susammisammi 晚安～記得打開 Claude，跟它說「準備下週貼文」。
+
+          - 下週要發：週二、週四、週六 18:30
+          - 確認過的才會發，沒確認的那週不會發任何貼文
+          - 家裡的 Mac 要開著"
