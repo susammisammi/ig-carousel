@@ -14,7 +14,7 @@
 | 12/15（二） | 輪播_07_兒子問年終分一趴 | ✅ 已發佈（[看貼文](https://www.instagram.com/p/Dg98wPyFwrP/)） |
 | 12/17（四） | 輪播_08_女兒英文考了zero | ✅ 已發佈（[看貼文](https://www.instagram.com/p/DhC_nZCDuRT/)） |
 | 12/19（六） | 輪播_09_我選擇原諒爸爸 | ✅ 已發佈（[看貼文](https://www.instagram.com/p/DhIIGB6kRP9/)） |
-| 12/20（日） | 輪播_10_有些人離開不是誰做錯了 | ⏳ 等待發文 |
+| 12/20（日） | 輪播_10_有些人離開不是誰做錯了 | ✅ 已發佈（[看貼文](https://www.instagram.com/p/DhK3CV2oE7e/)） |
 
 ## 12/1（二）輪播_03_18歲放榜那天
 
